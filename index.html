@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Time Coffee — Premium Café Experience</title>
+  <meta name="description" content="Prime Time Coffee – a premium, warm, and welcoming coffee shop in the heart of the city. Specialty espresso, artisan pastries, cozy atmosphere." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'espresso': '#1a0e08',
+            'roast':    '#2d1810',
+            'mocha':    '#4a2c1a',
+            'caramel':  '#b57a40',
+            'cream':    '#f5efe6',
+            'parchment':'#ede3d5',
+            'sage':     '#6b7c5e',
+            'sage-light':'#8a9e7a',
+            'sage-muted':'#4a5a3d',
+          },
+          fontFamily: {
+            'serif':  ['Playfair Display', 'Georgia', 'serif'],
+            'display':['DM Serif Display', 'Georgia', 'serif'],
+            'sans':   ['Inter', 'system-ui', 'sans-serif'],
+          },
+          backdropBlur: { xs: '2px' },
+          animation: {
+            'fade-up':     'fadeUp 0.7s ease forwards',
+            'fade-in':     'fadeIn 0.6s ease forwards',
+            'float':       'float 6s ease-in-out infinite',
+            'grain':       'grain 8s steps(10) infinite',
+            'shimmer':     'shimmer 2.5s linear infinite',
+            'scroll-hint': 'scrollHint 2s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp:  { '0%': { opacity:'0', transform:'translateY(28px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+            fadeIn:  { '0%': { opacity:'0' }, '100%': { opacity:'1' } },
+            float:   { '0%,100%': { transform:'translateY(0px)' }, '50%': { transform:'translateY(-12px)' } },
+            grain:   { '0%,100%': { transform:'translate(0,0)' }, '10%': { transform:'translate(-2%,-3%)' }, '20%': { transform:'translate(2%,2%)' }, '30%': { transform:'translate(-1%,3%)' }, '40%': { transform:'translate(3%,-1%)' }, '50%': { transform:'translate(-3%,1%)' }, '60%': { transform:'translate(1%,3%)' }, '70%': { transform:'translate(-2%,-2%)' }, '80%': { transform:'translate(3%,2%)' }, '90%': { transform:'translate(-1%,-3%)' } },
+            shimmer: { '0%': { backgroundPosition:'-200% 0' }, '100%': { backgroundPosition:'200% 0' } },
+            scrollHint: { '0%,100%': { opacity:'0.4', transform:'translateY(0)' }, '50%': { opacity:'1', transform:'translateY(6px)' } },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #1a0e08;
+      color: #f5efe6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Grain Texture Overlay ──────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed; inset: -50%;
+      width: 200%; height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      animation: grain 8s steps(10) infinite;
+    }
+
+    /* ── Scrollbar ──────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1a0e08; }
+    ::-webkit-scrollbar-thumb { background: #4a2c1a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b57a40; }
+
+    /* ── Typography helpers ─────────────────────────────────────── */
+    .font-serif   { font-family: 'Playfair Display', Georgia, serif; }
+    .font-display { font-family: 'DM Serif Display', Georgia, serif; }
+
+    /* ── Glass cards ────────────────────────────────────────────── */
+    .glass {
+      background: rgba(42,20,8,0.45);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(181,122,64,0.18);
+    }
+    .glass-light {
+      background: rgba(245,239,230,0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245,239,230,0.12);
+    }
+
+    /* ── Gradient text ──────────────────────────────────────────── */
+    .text-gradient {
+      background: linear-gradient(135deg, #f5efe6 0%, #b57a40 50%, #f5efe6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #d4a056 0%, #f5efe6 50%, #b57a40 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Scroll reveal ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(.22,.68,0,1.2), transform 0.75s cubic-bezier(.22,.68,0,1.2);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    #main-header {
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+    }
+    #main-header.scrolled {
+      background: rgba(26,14,8,0.82) !important;
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+      border-bottom: 1px solid rgba(181,122,64,0.18);
+    }
+
+    /* ── CTA Button ─────────────────────────────────────────────── */
+    .btn-primary {
+      background: linear-gradient(135deg, #b57a40 0%, #8a5c28 100%);
+      color: #f5efe6;
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.875rem;
+      transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 4px 24px rgba(181,122,64,0.35), 0 1px 0 rgba(255,255,255,0.1) inset;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 36px rgba(181,122,64,0.5), 0 1px 0 rgba(255,255,255,0.1) inset;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-outline {
+      background: transparent;
+      color: #f5efe6;
+      border: 1px solid rgba(245,239,230,0.35);
+      border-radius: 50px;
+      padding: 13px 32px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      font-size: 0.875rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover {
+      background: rgba(245,239,230,0.08);
+      border-color: rgba(181,122,64,0.6);
+      color: #b57a40;
+      transform: translateY(-1px);
+    }
+
+    /* ── Hero ────────────────────────────────────────────────────── */
+    .hero-bg {
+      background: radial-gradient(ellipse at 40% 50%, rgba(74,44,26,0.55) 0%, transparent 70%),
+                  radial-gradient(ellipse at 80% 20%, rgba(107,124,94,0.12) 0%, transparent 50%),
+                  #1a0e08;
+    }
+
+    /* ── Parallax image container ───────────────────────────────── */
+    .parallax-img {
+      will-change: transform;
+      transition: transform 0.1s linear;
+    }
+
+    /* ── Menu tabs ──────────────────────────────────────────────── */
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+      cursor: pointer;
+      white-space: nowrap;
+      color: rgba(245,239,230,0.55);
+      border: 1px solid transparent;
+    }
+    .tab-btn:hover { color: #f5efe6; background: rgba(245,239,230,0.06); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #b57a40, #8a5c28);
+      color: #f5efe6;
+      border-color: transparent;
+      box-shadow: 0 4px 20px rgba(181,122,64,0.4);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.45s ease; }
+    .tab-panel.active { display: grid; }
+
+    /* ── Card hover ─────────────────────────────────────────────── */
+    .card-hover {
+      transition: transform 0.35s cubic-bezier(.22,.68,0,1.2),
+                  box-shadow 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55), 0 8px 20px rgba(181,122,64,0.15);
+    }
+    .card-hover:hover .card-img { transform: scale(1.06); }
+    .card-img { transition: transform 0.55s cubic-bezier(.22,.68,0,1.2); }
+
+    /* ── Review filter ──────────────────────────────────────────── */
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      color: rgba(245,239,230,0.55);
+      border: 1px solid rgba(245,239,230,0.12);
+    }
+    .filter-btn:hover { color: #f5efe6; border-color: rgba(181,122,64,0.4); }
+    .filter-btn.active {
+      background: rgba(181,122,64,0.2);
+      color: #b57a40;
+      border-color: rgba(181,122,64,0.5);
+    }
+
+    /* ── FAQ Accordion ──────────────────────────────────────────── */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease;
+    }
+    .faq-item.open .faq-content { max-height: 300px; }
+    .faq-icon { transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ── Horizontal scroll ──────────────────────────────────────── */
+    .scroll-container {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .scroll-container::-webkit-scrollbar { display: none; }
+
+    /* ── Star rating ────────────────────────────────────────────── */
+    .stars { color: #d4a056; letter-spacing: 2px; }
+
+    /* ── Section divider ────────────────────────────────────────── */
+    .section-line {
+      display: block;
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, #b57a40, transparent);
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    /* ── Amenity icon ───────────────────────────────────────────── */
+    .amenity-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(181,122,64,0.2), rgba(181,122,64,0.05));
+      border: 1px solid rgba(181,122,64,0.22);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.375rem;
+      color: #b57a40;
+      transition: all 0.3s ease;
+    }
+    .amenity-card:hover .amenity-icon {
+      background: linear-gradient(135deg, rgba(181,122,64,0.35), rgba(181,122,64,0.12));
+      transform: scale(1.1) rotate(-3deg);
+      box-shadow: 0 8px 24px rgba(181,122,64,0.25);
+    }
+
+    /* ── Map container ──────────────────────────────────────────── */
+    #map-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    /* ── Decorative ring ─────────────────────────────────────────── */
+    .deco-ring {
+      border-radius: 50%;
+      border: 1px solid rgba(181,122,64,0.12);
+      position: absolute;
+      pointer-events: none;
+    }
+
+    /* ── Mobile menu ────────────────────────────────────────────── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ── Gradient separators ────────────────────────────────────── */
+    .sep { height: 1px; background: linear-gradient(90deg, transparent, rgba(181,122,64,0.25), transparent); }
+
+    /* ── Page load animation ─────────────────────────────────────── */
+    .page-enter {
+      animation: fadeUp 0.75s cubic-bezier(.22,.68,0,1.2) both;
+    }
+    .page-enter-delay-1 { animation-delay: 0.1s; }
+    .page-enter-delay-2 { animation-delay: 0.22s; }
+    .page-enter-delay-3 { animation-delay: 0.36s; }
+    .page-enter-delay-4 { animation-delay: 0.5s; }
+
+    /* ── use-case grid ──────────────────────────────────────────── */
+    .usecase-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s ease;
+    }
+    .usecase-card:hover { transform: scale(1.025); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+    .usecase-card:hover .usecase-img { transform: scale(1.08); }
+    .usecase-img { transition: transform 0.6s cubic-bezier(.22,.68,0,1.2); width:100%; height:100%; object-fit:cover; }
+    .usecase-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(15,6,2,0.88) 100%);
+    }
+
+    /* ── Featured item card ─────────────────────────────────────── */
+    .feat-card {
+      min-width: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s ease;
+      flex-shrink: 0;
+    }
+    .feat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .feat-card:hover .feat-img { transform: scale(1.08); }
+    .feat-img { transition: transform 0.55s cubic-bezier(.22,.68,0,1.2); }
+
+    /* ── Gallery ─────────────────────────────────────────────────── */
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 16px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .gallery-item:hover { transform: scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .gallery-item:hover .gal-img { transform: scale(1.07); }
+    .gal-img { transition: transform 0.6s cubic-bezier(.22,.68,0,1.2); width:100%; height:100%; object-fit:cover; }
+
+    /* ── Review card ─────────────────────────────────────────────── */
+    .review-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.4s ease;
+    }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .review-card.hidden-review { display: none; }
+
+    /* Smooth number counter */
+    .count-up { transition: all 0.3s ease; }
+
+    /* Nav link underline effect */
+    .nav-link {
+      position: relative;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(245,239,230,0.72);
+      transition: color 0.25s ease;
+      letter-spacing: 0.02em;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: #b57a40;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #f5efe6; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Language Switcher ────────────────────────────────────────── */
+    .lang-btn {
+      color: rgba(245,239,230,0.6);
+      border: 1px solid rgba(245,239,230,0.15);
+    }
+    .lang-btn.active-lang {
+      background: linear-gradient(135deg, #b57a40, #8a5c28);
+      color: #f5efe6;
+      border-color: transparent;
+    }
+
+    /* ── Scroll-indicator ────────────────────────────────────────── */
+    .scroll-indicator {
+      width: 28px; height: 44px;
+      border: 2px solid rgba(245,239,230,0.3);
+      border-radius: 14px;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-dot {
+      width: 4px; height: 8px;
+      background: #b57a40;
+      border-radius: 2px;
+      animation: scrollHint 2s ease-in-out infinite;
+    }
+
+    /* Custom outline for focused elements */
+    :focus-visible { outline: 2px solid #b57a40; outline-offset: 3px; }
+
+    /* lazy image placeholder */
+    img[loading="lazy"] { background: rgba(42,20,8,0.6); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════════════════════ -->
+<header id="main-header" class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-caramel to-mocha flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+        <i class="fas fa-mug-hot text-cream text-sm"></i>
+      </div>
+      <span class="font-display text-xl text-cream tracking-tight">Prime<span class="text-caramel">Time</span></span>
+    </a>
+
+    <!-- Language Switcher -->
+    <div class="hidden lg:flex items-center gap-2 mr-4">
+      <button class="lang-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-caramel/20" data-lang="ru">RU</button>
+      <button class="lang-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-caramel/20" data-lang="kk">KK</button>
+      <button class="lang-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-caramel/20 active-lang" data-lang="en">EN</button>
+    </div>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-8">
+      <a href="#menu"       class="nav-link" data-i18n="nav-menu">Menu</a>
+      <a href="#atmosphere" class="nav-link" data-i18n="nav-atmosphere">Atmosphere</a>
+      <a href="#reviews"    class="nav-link" data-i18n="nav-reviews">Reviews</a>
+      <a href="#faq"        class="nav-link" data-i18n="nav-faq">FAQ</a>
+      <a href="#contact"    class="nav-link" data-i18n="nav-visit">Visit Us</a>
+    </nav>
+
+    <!-- CTA -->
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#menu" class="btn-primary text-sm py-2.5 px-5" data-i18n="order-now">
+        Order Now <i class="fas fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-toggle" class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 rounded-xl glass-light" aria-label="Open menu">
+      <span class="hamburger-line w-5 h-0.5 bg-cream transition-all duration-300 origin-center"></span>
+      <span class="hamburger-line w-5 h-0.5 bg-cream transition-all duration-300"></span>
+      <span class="hamburger-line w-5 h-0.5 bg-cream transition-all duration-300 origin-center"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden overflow-hidden">
+    <nav class="glass rounded-2xl mt-3 py-4 px-6 flex flex-col gap-1">
+      <a href="#menu"       class="py-2.5 text-sm font-medium text-cream/70 hover:text-cream transition-colors" onclick="closeMobileMenu()">Menu</a>
+      <a href="#atmosphere" class="py-2.5 text-sm font-medium text-cream/70 hover:text-cream transition-colors" onclick="closeMobileMenu()">Atmosphere</a>
+      <a href="#reviews"    class="py-2.5 text-sm font-medium text-cream/70 hover:text-cream transition-colors" onclick="closeMobileMenu()">Reviews</a>
+      <a href="#faq"        class="py-2.5 text-sm font-medium text-cream/70 hover:text-cream transition-colors" onclick="closeMobileMenu()">FAQ</a>
+      <a href="#contact"    class="py-2.5 text-sm font-medium text-cream/70 hover:text-cream transition-colors" onclick="closeMobileMenu()">Visit Us</a>
+      <a href="#menu" class="btn-primary mt-3 justify-center" onclick="closeMobileMenu()">Order Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════════ -->
+<section id="hero" class="hero-bg relative min-h-screen flex items-center overflow-hidden">
+
+  <!-- Decorative rings -->
+  <div class="deco-ring w-[700px] h-[700px] -top-[200px] -right-[200px] opacity-40"></div>
+  <div class="deco-ring w-[400px] h-[400px] bottom-[10%] -left-[100px] opacity-20"></div>
+
+  <!-- Background image with parallax -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div id="hero-parallax" class="absolute inset-[-8%] parallax-img">
+      <img
+        src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80"
+        alt="Coffee shop interior"
+        class="w-full h-full object-cover opacity-30"
+        loading="eager"
+      />
+    </div>
+    <!-- Gradient overlays -->
+    <div class="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/80 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-transparent"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 30% 50%, rgba(74,44,26,0.4) 0%, transparent 65%)"></div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full pt-28 pb-24">
+    <div class="max-w-2xl">
+
+      <!-- Tag line -->
+      <div class="page-enter page-enter-delay-1 inline-flex items-center gap-2 glass-light rounded-full px-4 py-2 mb-8">
+        <span class="w-2 h-2 rounded-full bg-sage-light animate-pulse"></span>
+        <span class="text-xs font-medium tracking-widest uppercase text-cream/70" data-i18n="hero-open">Open daily 7am – 10pm</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="page-enter page-enter-delay-2 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.08] mb-6">
+        <span class="block text-cream" data-i18n="hero-title1">Every Sip,</span>
+        <span class="block text-gradient-gold italic" data-i18n="hero-title2">A Prime Moment.</span>
+      </h1>
+
+      <!-- Sub-heading -->
+      <p class="page-enter page-enter-delay-3 text-cream/65 text-lg leading-relaxed mb-10 max-w-lg" data-i18n="hero-subtitle">
+        Specialty espresso, artisan pastries, and a space designed for those who appreciate the art of slowing down.
+      </p>
+
+      <!-- CTA row -->
+      <div class="page-enter page-enter-delay-4 flex flex-wrap gap-4 items-center">
+        <a href="#menu" class="btn-primary text-base px-8 py-4" data-i18n="hero-explore">
+          Explore Menu <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+        <a href="#atmosphere" class="btn-outline text-base px-8 py-4" data-i18n="hero-story">
+          <i class="fas fa-play text-xs"></i> Our Story
+        </a>
+      </div>
+
+      <!-- Social proof mini -->
+      <div class="page-enter page-enter-delay-4 flex items-center gap-4 mt-12">
+        <div class="flex -space-x-2">
+          <img src="https://i.pravatar.cc/32?img=5"  alt="User" class="w-8 h-8 rounded-full border-2 border-mocha" loading="lazy" />
+          <img src="https://i.pravatar.cc/32?img=12" alt="User" class="w-8 h-8 rounded-full border-2 border-mocha" loading="lazy" />
+          <img src="https://i.pravatar.cc/32?img=28" alt="User" class="w-8 h-8 rounded-full border-2 border-mocha" loading="lazy" />
+          <img src="https://i.pravatar.cc/32?img=47" alt="User" class="w-8 h-8 rounded-full border-2 border-mocha" loading="lazy" />
+        </div>
+        <div>
+          <div class="stars text-sm">★★★★★</div>
+          <p class="text-cream/55 text-xs mt-0.5" data-i18n="hero-guests">4.9 · 2,400+ happy guests</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating coffee cup deco -->
+  <div class="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 z-10 animate-float">
+    <div class="relative w-72 h-72 xl:w-80 xl:h-80">
+      <img
+        src="https://images.pexels.com/photos/312420/pexels-photo-312420.jpeg?auto=compress&cs=tinysrgb&w=600&q=80"
+        alt="Premium coffee cup"
+        class="w-full h-full object-cover rounded-3xl shadow-[0_32px_80px_rgba(0,0,0,0.7)]"
+        loading="eager"
+      />
+      <div class="absolute inset-0 rounded-3xl" style="background: linear-gradient(180deg, transparent 40%, rgba(26,14,8,0.55) 100%)"></div>
+      <!-- Rating badge -->
+      <div class="absolute -bottom-4 -left-4 glass rounded-2xl p-3 shadow-xl">
+        <div class="stars text-xs mb-0.5">★★★★★</div>
+        <p class="text-cream/80 text-xs font-medium">4.9 Rating</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10">
+    <span class="text-xs tracking-widest uppercase text-cream/30" data-i18n="scroll-hint">Scroll</span>
+    <div class="scroll-indicator"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SOCIAL PROOF
+════════════════════════════════════════════════════════════════ -->
+<section id="social-proof" class="py-20 lg:py-28 px-6" style="background: linear-gradient(180deg, #1a0e08 0%, #200f08 100%)">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Stats row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+      <div class="reveal glass rounded-2xl p-6 text-center card-hover">
+        <p class="font-display text-4xl lg:text-5xl text-caramel mb-1" data-target="2400">0</p>
+        <p class="text-cream/50 text-sm tracking-wide" data-i18n="stat-guests">Happy Guests Daily</p>
+      </div>
+      <div class="reveal reveal-delay-1 glass rounded-2xl p-6 text-center card-hover">
+        <p class="font-display text-4xl lg:text-5xl text-caramel mb-1">4.9</p>
+        <div class="stars text-xs mb-1">★★★★★</div>
+        <p class="text-cream/50 text-sm tracking-wide" data-i18n="stat-rating">Google Rating</p>
+      </div>
+      <div class="reveal reveal-delay-2 glass rounded-2xl p-6 text-center card-hover">
+        <p class="font-display text-4xl lg:text-5xl text-caramel mb-1">12+</p>
+        <p class="text-cream/50 text-sm tracking-wide" data-i18n="stat-years">Years of Craft</p>
+      </div>
+      <div class="reveal reveal-delay-3 glass rounded-2xl p-6 text-center card-hover">
+        <p class="font-display text-4xl lg:text-5xl text-caramel mb-1">38</p>
+        <p class="text-cream/50 text-sm tracking-wide" data-i18n="stat-drinks">Signature Drinks</p>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="text-center mb-12">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="guests-say">What Guests Say</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base max-w-lg mx-auto" data-i18n="guests-say-sub">Thousands of mornings made better. Here are a few of their stories.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Testimonial 1 -->
+      <div class="reveal glass rounded-2xl p-6 card-hover flex flex-col gap-4">
+        <div class="stars text-sm">★★★★★</div>
+        <p class="text-cream/75 leading-relaxed text-sm">«Prime Time стал моим утренним ритуалом. Кортадо здесь — действительно лучший, что я пробовал в городе: мягкий, сбалансированный, с достаточной теплотой. А персонал? Они помнят мое имя»</p>
+        <div class="flex items-center gap-3 mt-auto pt-4 border-t border-cream/8">
+          <img src="https://i.pravatar.cc/40?img=5" alt="Sarah M." class="w-9 h-9 rounded-full" loading="lazy" />
+          <div>
+            <p class="text-cream text-sm font-medium">Алмагуль Ж.</p>
+            <p class="text-cream/40 text-xs">Архитектор</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="reveal reveal-delay-1 glass rounded-2xl p-6 card-hover flex flex-col gap-4">
+        <div class="stars text-sm">★★★★★</div>
+        <p class="text-cream/75 leading-relaxed text-sm">«Большинство своих фриланс-встреч я провожу здесь. Атмосфера подходящая, Wi-Fi работает стабильно, кофе льется рекой. У них отличный флэт-уайт, а выпечка готовится каждое утро из свежих ингредиентов»</p>
+        <div class="flex items-center gap-3 mt-auto pt-4 border-t border-cream/8">
+          <img src="https://i.pravatar.cc/40?img=22" alt="Daniel K." class="w-9 h-9 rounded-full" loading="lazy" />
+          <div>
+            <p class="text-cream text-sm font-medium">Алексей Е.</p>
+            <p class="text-cream/40 text-xs">Фрилансер</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="reveal reveal-delay-2 glass rounded-2xl p-6 card-hover flex flex-col gap-4">
+        <div class="stars text-sm">★★★★★</div>
+        <p class="text-cream/75 leading-relaxed text-sm">"«Атмосфера неповторима. Каждая деталь — освещение, музыка на оптимальной громкости, теплые древесные тона — заставляет вас захотеть остаться. Лучший кофе третьей волны в городе, без всяких сомнений»</p>
+        <div class="flex items-center gap-3 mt-auto pt-4 border-t border-cream/8">
+          <img src="https://i.pravatar.cc/40?img=47" alt="Elena V." class="w-9 h-9 rounded-full" loading="lazy" />
+          <div>
+            <p class="text-cream text-sm font-medium">Елена В.</p>
+            <p class="text-cream/40 text-xs">Блогер</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     USE-CASE GRID
+════════════════════════════════════════════════════════════════ -->
+<section id="usecases" class="py-20 lg:py-28 px-6" style="background:#200f08">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="usecases-title">Every Moment Has a Place</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base max-w-md mx-auto" data-i18n="usecases-sub">Work alone, share breakfast, close a deal, or just breathe. Prime Time fits every part of your day.</p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+
+      <!-- Work -->
+      <div class="reveal usecase-card h-52 lg:h-64">
+        <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600&q=70" alt="Work from café" class="usecase-img" loading="lazy" />
+        <div class="usecase-overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <span class="text-2xl mb-2 block">💻</span>
+          <h3 class="font-serif text-lg font-semibold text-cream" data-i18n="uc-work">Work & Focus</h3>
+          <p class="text-cream/55 text-xs mt-1" data-i18n="uc-work-sub">High-speed Wi-Fi · Power outlets</p>
+        </div>
+      </div>
+
+      <!-- Breakfast -->
+      <div class="reveal reveal-delay-1 usecase-card h-52 lg:h-64">
+        <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600&q=70" alt="Breakfast" class="usecase-img" loading="lazy" />
+        <div class="usecase-overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <span class="text-2xl mb-2 block">🥐</span>
+          <h3 class="font-serif text-lg font-semibold text-cream" data-i18n="uc-breakfast">Morning Feast</h3>
+          <p class="text-cream/55 text-xs mt-1" data-i18n="uc-breakfast-sub">Artisan pastries · Fresh eggs</p>
+        </div>
+      </div>
+
+      <!-- Meetings (tall) -->
+      <div class="reveal reveal-delay-2 usecase-card row-span-2 h-full" style="min-height:21rem">
+        <img src="https://images.pexels.com/photos/3182759/pexels-photo-3182759.jpeg?auto=compress&cs=tinysrgb&w=600&q=70" alt="Business meeting" class="usecase-img" loading="lazy" />
+        <div class="usecase-overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <span class="text-2xl mb-2 block">🤝</span>
+          <h3 class="font-serif text-xl font-semibold text-cream" data-i18n="uc-meetings">Business Meetings</h3>
+          <p class="text-cream/55 text-sm mt-1" data-i18n="uc-meetings-sub">Private corner seating · Quiet zones</p>
+        </div>
+      </div>
+
+      <!-- Takeaway -->
+      <div class="reveal reveal-delay-3 usecase-card h-52 lg:h-64">
+        <img src="https://images.pexels.com/photos/4050388/pexels-photo-4050388.jpeg?auto=compress&cs=tinysrgb&w=600&q=70" alt="Takeaway coffee" class="usecase-img" loading="lazy" />
+        <div class="usecase-overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <span class="text-2xl mb-2 block">🛍️</span>
+          <h3 class="font-serif text-lg font-semibold text-cream" data-i18n="uc-takeaway">Quick Takeaway</h3>
+          <p class="text-cream/55 text-xs mt-1" data-i18n="uc-takeaway-sub">Express lane · Eco packaging</p>
+        </div>
+      </div>
+
+      <!-- Pets -->
+      <div class="reveal reveal-delay-4 usecase-card h-52 lg:h-64">
+        <img src="https://images.pexels.com/photos/1805164/pexels-photo-1805164.jpeg?auto=compress&cs=tinysrgb&w=600&q=70" alt="Pet-friendly café" class="usecase-img" loading="lazy" />
+        <div class="usecase-overlay"></div>
+        <div class="absolute bottom-0 left-0 p-5">
+          <span class="text-2xl mb-2 block">🐾</span>
+          <h3 class="font-serif text-lg font-semibold text-cream" data-i18n="uc-pets">Pet-Friendly</h3>
+          <p class="text-cream/55 text-xs mt-1" data-i18n="uc-pets-sub">Outdoor seating · Water bowls</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MENU
+════════════════════════════════════════════════════════════════ -->
+<section id="menu" class="py-20 lg:py-28 px-6" style="background: linear-gradient(180deg, #200f08 0%, #1e0d07 100%)">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-12">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="menu-title">Our Menu</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base max-w-md mx-auto" data-i18n="menu-sub">Sourced from single-origin farms. Crafted with precision. Served with care.</p>
+    </div>
+
+    <!-- Tab buttons -->
+    <div class="reveal flex justify-center mb-10">
+      <div class="glass inline-flex gap-1 p-1.5 rounded-full flex-wrap justify-center">
+        <button class="tab-btn active" data-tab="espresso" data-i18n="tab-espresso">Espresso</button>
+        <button class="tab-btn" data-tab="filter" data-i18n="tab-filter">Filter</button>
+        <button class="tab-btn" data-tab="food" data-i18n="tab-food">Food</button>
+        <button class="tab-btn" data-tab="cold" data-i18n="tab-cold">Cold</button>
+      </div>
+    </div>
+
+    <!-- Espresso -->
+    <div id="tab-espresso" class="tab-panel active grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- item -->
+      <div class="glass rounded-2xl overflow-hidden card-hover group">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Espresso" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-espresso1-name">Single Origin Espresso</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$4.50</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-espresso1-desc">Ethiopia Yirgacheffe. Bright florals with blueberry finish. 25ml double shot.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Specialty</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel border border-caramel/20">Vegan</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover group">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/9274946/pexels-photo-9274946.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Cappuccino" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-espresso2-name">Signature Cappuccino</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$5.20</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-espresso2-desc">Brazil Cerrado blend. Rich, bold, with velvety micro-foam. A classic done right.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel border border-caramel/20">Bestseller</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover group">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/2074116/pexels-photo-2074116.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Flat White" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-espresso3-name">Cortado Flat White</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$5.50</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-espresso3-desc">Intense espresso softened with silky steamed milk. Equal parts bold and smooth.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Staff Pick</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div id="tab-filter" class="tab-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/15293890/pexels-photo-15293890.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Pour Over" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-filter1-name">V60 Pour Over</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$6.00</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-filter1-desc">Clean, transparent brew revealing the full complexity of your selected origin.</p>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/14084503/pexels-photo-14084503.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Aeropress" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-filter2-name">AeroPress Batch</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$5.50</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-filter2-desc">Smooth, full-bodied filter with reduced acidity. Great for those new to filter.</p>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/312420/pexels-photo-312420.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Chemex" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-filter3-name">Chemex Shared</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$9.00</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-filter3-desc">Shared 600ml Chemex for 2. Light-bodied and beautifully clear. Serves 2.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Food -->
+    <div id="tab-food" class="tab-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Avocado toast" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-food1-name">Smashed Avo Toast</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$12.00</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-food1-desc">Sourdough, smashed avocado, chilli flakes, poached egg, micro herbs.</p>
+          <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Vegetarian</span>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/15169702/pexels-photo-15169702.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Croissant" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-food2-name">Almond Croissant</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$6.50</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-food2-desc">Freshly baked, filled with frangipane, topped with toasted almonds. Baked daily.</p>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/4050388/pexels-photo-4050388.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Granola bowl" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-food3-name">Granola & Yoghurt</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$9.00</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-food3-desc">House-made granola, Greek yoghurt, seasonal berries, raw honey drizzle.</p>
+          <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Gluten-free option</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cold -->
+    <div id="tab-cold" class="tab-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/2074116/pexels-photo-2074116.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Cold brew" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-cold1-name">Slow Cold Brew</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$6.50</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-cold1-desc">24-hour cold steep. Naturally sweet, velvety, and zero bitterness. Pure joy.</p>
+          <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel border border-caramel/20">Bestseller</span>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/9050512/pexels-photo-9050512.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Iced Latte" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-cold2-name">Iced Oat Latte</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$6.00</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-cold2-desc">Double espresso over ice with creamy oat milk. Refreshing and satisfying.</p>
+          <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Vegan</span>
+        </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="h-44 overflow-hidden">
+          <img src="https://images.pexels.com/photos/16267129/pexels-photo-16267129.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Nitro Coffee" class="w-full h-full object-cover card-img" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-serif text-lg text-cream font-semibold" data-i18n="menu-cold3-name">Nitro Cold Brew</h3>
+            <span class="text-caramel font-semibold text-sm ml-2 shrink-0">$7.50</span>
+          </div>
+          <p class="text-cream/50 text-sm leading-relaxed" data-i18n="menu-cold3-desc">Nitrogen-infused cold brew on tap. Creamy cascade, zero cream needed. Wow.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FEATURED ITEMS — Horizontal scroll
+════════════════════════════════════════════════════════════════ -->
+<section id="featured" class="py-20 lg:py-28 overflow-hidden" style="background:#1e0d07">
+  <div class="max-w-7xl mx-auto px-6 mb-10">
+    <div class="flex items-end justify-between">
+      <div>
+        <span class="section-line"></span>
+        <h2 class="reveal font-display text-3xl lg:text-4xl text-cream" data-i18n="featured-title">Today's Highlights</h2>
+        <p class="reveal reveal-delay-1 text-cream/50 text-base mt-2" data-i18n="featured-sub">Curated by our baristas each morning.</p>
+      </div>
+      <div class="hidden sm:flex gap-2">
+        <button id="feat-prev" class="w-10 h-10 rounded-full glass-light flex items-center justify-center text-cream/60 hover:text-cream hover:bg-caramel/20 transition-all duration-300" aria-label="Previous">
+          <i class="fas fa-chevron-left text-xs"></i>
+        </button>
+        <button id="feat-next" class="w-10 h-10 rounded-full glass-light flex items-center justify-center text-cream/60 hover:text-cream hover:bg-caramel/20 transition-all duration-300" aria-label="Next">
+          <i class="fas fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="feat-scroll" class="scroll-container px-6 lg:px-12">
+    <div class="flex gap-5 w-max pb-4">
+
+      <div class="feat-card glass w-64">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Morning special" class="feat-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <span class="text-xs text-sage-light tracking-wide uppercase" data-i18n="feat-label1">Morning Special</span>
+          <h4 class="font-serif text-base text-cream font-semibold mt-1" data-i18n="feat-name1">Ethiopia Natural</h4>
+          <p class="text-cream/50 text-xs mt-1 leading-relaxed" data-i18n="feat-desc1">Bright berry notes, wild honey finish. Limited stock each morning.</p>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-caramel font-semibold text-sm">$5.50</span>
+            <button class="text-xs btn-primary py-1.5 px-3">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card glass w-64">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.pexels.com/photos/9274946/pexels-photo-9274946.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Barista choice" class="feat-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <span class="text-xs text-caramel tracking-wide uppercase" data-i18n="feat-label2">Barista's Choice</span>
+          <h4 class="font-serif text-base text-cream font-semibold mt-1" data-i18n="feat-name2">Honey Process Cap</h4>
+          <p class="text-cream/50 text-xs mt-1 leading-relaxed" data-i18n="feat-desc2">Sweet, complex cappuccino using our rotating honey-processed selection.</p>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-caramel font-semibold text-sm">$6.00</span>
+            <button class="text-xs btn-primary py-1.5 px-3">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card glass w-64">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.pexels.com/photos/15169702/pexels-photo-15169702.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Chef special" class="feat-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <span class="text-xs text-sage-light tracking-wide uppercase" data-i18n="feat-label3">Chef's Pick</span>
+          <h4 class="font-serif text-base text-cream font-semibold mt-1" data-i18n="feat-name3">Cardamom Danish</h4>
+          <p class="text-cream/50 text-xs mt-1 leading-relaxed" data-i18n="feat-desc3">Flaky layered pastry with house cardamom custard and caramel glaze.</p>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-caramel font-semibold text-sm">$7.00</span>
+            <button class="text-xs btn-primary py-1.5 px-3" data-i18n="feat-add">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card glass w-64">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.pexels.com/photos/2074116/pexels-photo-2074116.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Seasonal" class="feat-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <span class="text-xs text-rose-400/80 tracking-wide uppercase" data-i18n="feat-label4">Seasonal</span>
+          <h4 class="font-serif text-base text-cream font-semibold mt-1" data-i18n="feat-name4">Rose Latte</h4>
+          <p class="text-cream/50 text-xs mt-1 leading-relaxed" data-i18n="feat-desc4">Espresso with house rose syrup and steamed oat milk. Spring exclusive.</p>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-caramel font-semibold text-sm">$6.50</span>
+            <button class="text-xs btn-primary py-1.5 px-3" data-i18n="feat-add">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card glass w-64">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.pexels.com/photos/16267129/pexels-photo-16267129.jpeg?auto=compress&cs=tinysrgb&w=400&q=70" alt="Nitro special" class="feat-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <span class="text-xs text-caramel tracking-wide uppercase" data-i18n="feat-label5">On Tap</span>
+          <h4 class="font-serif text-base text-cream font-semibold mt-1" data-i18n="feat-name5">Nitro Cascara</h4>
+          <p class="text-cream/50 text-xs mt-1 leading-relaxed" data-i18n="feat-desc5">Coffee cherry tea cold brew, nitrogen infused. Lightly fruity, effervescent.</p>
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-caramel font-semibold text-sm">$7.50</span>
+            <button class="text-xs btn-primary py-1.5 px-3">Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ATMOSPHERE GALLERY
+════════════════════════════════════════════════════════════════ -->
+<section id="atmosphere" class="py-20 lg:py-28 px-6" style="background:#1a0e08">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="atm-title">The Atmosphere</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base max-w-md mx-auto" data-i18n="atm-sub">Where warmth meets craft. Every corner is designed to make you feel at home.</p>
+    </div>
+
+    <!-- Gallery grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-5">
+
+      <div class="reveal gallery-item h-56 md:h-64 col-span-2 md:col-span-1" data-parallax="0.04">
+        <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=600&q=75" alt="Café interior" class="gal-img" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="reveal reveal-delay-1 gallery-item h-56 md:h-64" data-parallax="0.03">
+        <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600&q=75" alt="Work space" class="gal-img" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/50 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="reveal reveal-delay-2 gallery-item h-56 md:h-64" data-parallax="0.05">
+        <img src="https://images.pexels.com/photos/3182759/pexels-photo-3182759.jpeg?auto=compress&cs=tinysrgb&w=600&q=75" alt="Meeting area" class="gal-img" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/50 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="reveal reveal-delay-3 gallery-item h-56 md:h-64" data-parallax="0.03">
+        <img src="https://images.pexels.com/photos/9050512/pexels-photo-9050512.jpeg?auto=compress&cs=tinysrgb&w=600&q=75" alt="Coffee art" class="gal-img" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/50 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="reveal reveal-delay-4 gallery-item h-56 md:h-64" data-parallax="0.04">
+        <img src="https://images.pexels.com/photos/1805164/pexels-photo-1805164.jpeg?auto=compress&cs=tinysrgb&w=600&q=75" alt="Outdoor seating" class="gal-img" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/50 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="reveal reveal-delay-2 gallery-item h-56 md:h-64" data-parallax="0.06">
+        <img src="https://images.pexels.com/photos/4050388/pexels-photo-4050388.jpeg?auto=compress&cs=tinysrgb&w=600&q=75" alt="Takeaway area" class="gal-img" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/50 to-transparent pointer-events-none"></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     AMENITIES
+════════════════════════════════════════════════════════════════ -->
+<section id="amenities" class="py-20 lg:py-24 px-6" style="background: linear-gradient(180deg, #1a0e08, #1c0e07)">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-12">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="amenities-title">What We Offer</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base max-w-md mx-auto" data-i18n="amenities-sub">Everything you need to make your visit seamless and enjoyable.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+
+      <div class="reveal amenity-card glass rounded-2xl p-5 text-center card-hover cursor-default">
+        <div class="amenity-icon mx-auto mb-3"><i class="fas fa-wifi"></i></div>
+        <p class="text-cream text-sm font-medium" data-i18n="am-wifi">Fast Wi-Fi</p>
+        <p class="text-cream/40 text-xs mt-1" data-i18n="am-wifi-sub">300 Mbps</p>
+      </div>
+
+      <div class="reveal reveal-delay-1 amenity-card glass rounded-2xl p-5 text-center card-hover cursor-default">
+        <div class="amenity-icon mx-auto mb-3"><i class="fas fa-plug"></i></div>
+        <p class="text-cream text-sm font-medium" data-i18n="am-power">Power Points</p>
+        <p class="text-cream/40 text-xs mt-1" data-i18n="am-power-sub">Every seat</p>
+      </div>
+
+      <div class="reveal reveal-delay-2 amenity-card glass rounded-2xl p-5 text-center card-hover cursor-default">
+        <div class="amenity-icon mx-auto mb-3"><i class="fas fa-paw"></i></div>
+        <p class="text-cream text-sm font-medium" data-i18n="am-pet">Pet Friendly</p>
+        <p class="text-cream/40 text-xs mt-1" data-i18n="am-pet-sub">Outdoor area</p>
+      </div>
+
+      <div class="reveal reveal-delay-3 amenity-card glass rounded-2xl p-5 text-center card-hover cursor-default">
+        <div class="amenity-icon mx-auto mb-3"><i class="fas fa-wheelchair"></i></div>
+        <p class="text-cream text-sm font-medium" data-i18n="am-access">Accessible</p>
+        <p class="text-cream/40 text-xs mt-1" data-i18n="am-access-sub">Full access</p>
+      </div>
+
+      <div class="reveal reveal-delay-4 amenity-card glass rounded-2xl p-5 text-center card-hover cursor-default">
+        <div class="amenity-icon mx-auto mb-3"><i class="fas fa-credit-card"></i></div>
+        <p class="text-cream text-sm font-medium" data-i18n="am-card">Contactless</p>
+        <p class="text-cream/40 text-xs mt-1" data-i18n="am-card-sub">All cards</p>
+      </div>
+
+      <div class="reveal reveal-delay-5 amenity-card glass rounded-2xl p-5 text-center card-hover cursor-default">
+        <div class="amenity-icon mx-auto mb-3"><i class="fas fa-leaf"></i></div>
+        <p class="text-cream text-sm font-medium" data-i18n="am-eco">Eco Packaging</p>
+        <p class="text-cream/40 text-xs mt-1" data-i18n="am-eco-sub">100% compost</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     REVIEWS
+════════════════════════════════════════════════════════════════ -->
+<section id="reviews" class="py-20 lg:py-28 px-6" style="background:#1c0e07">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
+      <div>
+        <span class="section-line"></span>
+        <h2 class="reveal font-display text-3xl lg:text-4xl text-cream" data-i18n="reviews-title">Guest Reviews</h2>
+        <div class="reveal reveal-delay-1 flex items-center gap-3 mt-3">
+          <span class="font-display text-4xl text-caramel">4.9</span>
+          <div>
+            <div class="stars text-sm">★★★★★</div>
+            <p class="text-cream/50 text-xs mt-0.5" data-i18n="reviews-count">Based on 2,400+ reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="reveal flex flex-wrap gap-2">
+        <button class="filter-btn active" data-filter="all" data-i18n="filter-all">All</button>
+        <button class="filter-btn" data-filter="5" data-i18n="filter-5">5 Stars</button>
+        <button class="filter-btn" data-filter="4" data-i18n="filter-4">4 Stars</button>
+        <button class="filter-btn" data-filter="coffee" data-i18n="filter-coffee">Coffee</button>
+        <button class="filter-btn" data-filter="food" data-i18n="filter-food">Food</button>
+        <button class="filter-btn" data-filter="vibe" data-i18n="filter-vibe">Vibe</button>
+      </div>
+    </div>
+
+    <div id="reviews-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="review-card glass rounded-2xl p-6" data-stars="5" data-tag="coffee">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/40?img=24" alt="Айгерим К." class="w-9 h-9 rounded-full" loading="lazy" />
+            <div>
+              <p class="text-cream text-sm font-medium">Айгерим К.</p>
+              <p class="text-cream/40 text-xs">2 дня назад · 2ГИС</p>
+            </div>
+          </div>
+          <div class="stars text-xs">★★★★★</div>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed">"Вкуснейший кофе в районе! Бариста знают своё дело, всегда приветливые. Капучино идеальный — ровная пенка и сбалансированный вкус."</p>
+        <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel/80 border border-caramel/15">Coffee</span>
+      </div>
+
+      <div class="review-card glass rounded-2xl p-6" data-stars="5" data-tag="vibe">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/40?img=32" alt="Сергей М." class="w-9 h-9 rounded-full" loading="lazy" />
+            <div>
+              <p class="text-cream text-sm font-medium">Сергей М.</p>
+              <p class="text-cream/40 text-xs">1 неделю назад · Google</p>
+            </div>
+          </div>
+          <div class="stars text-xs">★★★★★</div>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed">"Отличная кофейня для работы. Атмосфера спокойная, музыка негромкая, Wi-Fi стабильный. Можно спокойно поработать за ноутбуком."</p>
+        <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Vibe</span>
+      </div>
+
+      <div class="review-card glass rounded-2xl p-6" data-stars="5" data-tag="food">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/40?img=44" alt="Динара Т." class="w-9 h-9 rounded-full" loading="lazy" />
+            <div>
+              <p class="text-cream text-sm font-medium">Динара Т.</p>
+              <p class="text-cream/40 text-xs">3 дня назад · 2ГИС</p>
+            </div>
+          </div>
+          <div class="stars text-xs">★★★★★</div>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed">"Блинчики и сэндвичи просто восхитительные! Свежие, вкусные. Дети в восторге. Кофе тоже на высоте — зёрна вкусные, не горчат."</p>
+        <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel/80 border border-caramel/15">Food</span>
+      </div>
+
+      <div class="review-card glass rounded-2xl p-6" data-stars="4" data-tag="coffee">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/40?img=53" alt="Алексей Р." class="w-9 h-9 rounded-full" loading="lazy" />
+            <div>
+              <p class="text-cream text-sm font-medium">Алексей Р.</p>
+              <p class="text-cream/40 text-xs">5 дней назад · Google</p>
+            </div>
+          </div>
+          <div class="stars text-xs">★★★★<span style="opacity:0.3">★</span></div>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed">"Кофе хороший, но цены выше средних. Зато обслуживание быстрое и персонал дружелюбный. В целом рекомендую."</p>
+        <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel/80 border border-caramel/15">Coffee</span>
+      </div>
+
+      <div class="review-card glass rounded-2xl p-6" data-stars="5" data-tag="vibe">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/40?img=28" alt="Мария В." class="w-9 h-9 rounded-full" loading="lazy" />
+            <div>
+              <p class="text-cream text-sm font-medium">Мария В.</p>
+              <p class="text-cream/40 text-xs">2 недели назад · 2ГИС</p>
+            </div>
+          </div>
+          <div class="stars text-xs">★★★★★</div>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed">"Уютное место для встреч с подругами. Интерьер тёплый, приятный. Можно сидеть часами. Десерты тоже очень вкусные!"</p>
+        <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-sage-muted/30 text-sage-light border border-sage-muted/40">Vibe</span>
+      </div>
+
+      <div class="review-card glass rounded-2xl p-6" data-stars="4" data-tag="food">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/40?img=19" alt="Арман К." class="w-9 h-9 rounded-full" loading="lazy" />
+            <div>
+              <p class="text-cream text-sm font-medium">Арман К.</p>
+              <p class="text-cream/40 text-xs">1 месяц назад · Google</p>
+            </div>
+          </div>
+          <div class="stars text-xs">★★★★<span style="opacity:0.3">★</span></div>
+        </div>
+        <p class="text-cream/70 text-sm leading-relaxed">"Хорошая кофейня в Таугуле. Завтраки вкусные, порции нормальные. Иногда бывает много людей, но это знак качества."</p>
+        <span class="mt-3 inline-block text-xs px-2 py-1 rounded-full bg-mocha/50 text-caramel/80 border border-caramel/15">Food</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════════════════════ -->
+<section id="faq" class="py-20 lg:py-28 px-6" style="background:#1a0e08">
+  <div class="max-w-3xl mx-auto">
+
+    <div class="text-center mb-12">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="faq-title">Frequently Asked</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base" data-i18n="faq-sub">Everything you might want to know before your visit.</p>
+    </div>
+
+    <div class="space-y-3" id="faq-list">
+
+      <div class="faq-item reveal glass rounded-2xl overflow-hidden cursor-pointer">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left gap-4">
+          <span class="text-cream font-medium text-base" data-i18n="faq1-q">What are your opening hours?</span>
+          <span class="faq-icon text-caramel text-xl flex-shrink-0">+</span>
+        </button>
+        <div class="faq-content">
+          <p class="text-cream/65 text-sm leading-relaxed px-6 pb-6" data-i18n="faq1-a">We are open Monday to Friday from 7:00 AM to 10:00 PM, and on weekends from 8:00 AM to 11:00 PM. We're closed on Christmas Day and New Year's Day.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1 glass rounded-2xl overflow-hidden cursor-pointer">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left gap-4">
+          <span class="text-cream font-medium text-base" data-i18n="faq2-q">Do you offer oat, almond, or soy milk?</span>
+          <span class="faq-icon text-caramel text-xl flex-shrink-0">+</span>
+        </button>
+        <div class="faq-content">
+          <p class="text-cream/65 text-sm leading-relaxed px-6 pb-6" data-i18n="faq2-a">Yes! We offer oat milk (Oatly Barista), almond milk, soy milk, and coconut milk as alternatives to dairy. All plant-based options are available at no extra charge for our specialty drinks.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-2 glass rounded-2xl overflow-hidden cursor-pointer">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left gap-4">
+          <span class="text-cream font-medium text-base" data-i18n="faq3-q">Can I book a table for a meeting or event?</span>
+          <span class="faq-icon text-caramel text-xl flex-shrink-0">+</span>
+        </button>
+        <div class="faq-content">
+          <p class="text-cream/65 text-sm leading-relaxed px-6 pb-6" data-i18n="faq3-a">Absolutely. We have a private corner area that seats up to 8 people, bookable for business meetings or small private events. Contact us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="69010c05050629191b00040c1d00040c0a060f0f0c0c470a0604">[email&#160;protected]</a> or call +1 (555) 012-3456 to arrange.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-3 glass rounded-2xl overflow-hidden cursor-pointer">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left gap-4">
+          <span class="text-cream font-medium text-base" data-i18n="faq4-q">Do you sell your coffee beans to take home?</span>
+          <span class="faq-icon text-caramel text-xl flex-shrink-0">+</span>
+        </button>
+        <div class="faq-content">
+          <p class="text-cream/65 text-sm leading-relaxed px-6 pb-6" data-i18n="faq4-a">Yes! All our single-origin and blended beans are available to purchase in 250g and 500g bags. We can also grind to your specification — espresso, filter, AeroPress, or French press.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-4 glass rounded-2xl overflow-hidden cursor-pointer">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left gap-4">
+          <span class="text-cream font-medium text-base" data-i18n="faq5-q">Is the café dog-friendly?</span>
+          <span class="faq-icon text-caramel text-xl flex-shrink-0">+</span>
+        </button>
+        <div class="faq-content">
+          <p class="text-cream/65 text-sm leading-relaxed px-6 pb-6" data-i18n="faq5-a">We love dogs! Our outdoor terrace is fully pet-friendly, and we keep a bowl of fresh water out at all times. Well-behaved dogs on leads are also welcome in the indoor entrance area.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-5 glass rounded-2xl overflow-hidden cursor-pointer">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left gap-4">
+          <span class="text-cream font-medium text-base" data-i18n="faq6-q">Do you have gluten-free or vegan food options?</span>
+          <span class="faq-icon text-caramel text-xl flex-shrink-0">+</span>
+        </button>
+        <div class="faq-content">
+          <p class="text-cream/65 text-sm leading-relaxed px-6 pb-6" data-i18n="faq6-a">We have a dedicated gluten-free section of our menu (including our GF granola bowl and banana bread) and several vegan options clearly labelled. Please inform our staff of any allergies and we'll do our best to accommodate.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CONTACT + MAP
+════════════════════════════════════════════════════════════════ -->
+<section id="contact" class="py-20 lg:py-28 px-6" style="background: linear-gradient(180deg, #1a0e08, #150b06)">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14">
+      <span class="section-line mx-auto"></span>
+      <h2 class="reveal font-display text-3xl lg:text-4xl text-cream mb-3" data-i18n="contact-title">Find Us</h2>
+      <p class="reveal reveal-delay-1 text-cream/50 text-base max-w-md mx-auto" data-i18n="contact-sub">In the heart of the city. Easy to reach, hard to leave.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+
+      <!-- Contact details -->
+      <div class="reveal space-y-5">
+
+        <div class="glass rounded-2xl p-6 card-hover flex items-start gap-5">
+          <div class="amenity-icon flex-shrink-0 mt-0.5"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <p class="text-cream font-semibold text-base mb-1" data-i18n="location-title">Location</p>
+            <p class="text-cream/60 text-sm leading-relaxed">
+              <span data-i18n="address-line1">г. Алматы, ул. Пятницкого 15/16</span><br/>
+              <span data-i18n="address-line2">ТД Таугуль</span>
+            </p>
+            <a href="https://2gis.kz/almaty/search/алматы%2C%20пятницкого%2015%2F16" target="_blank" rel="noopener" class="text-caramel text-xs mt-2 inline-flex items-center gap-1 hover:text-cream transition-colors">
+              <span data-i18n="get-directions">Get Directions</span> <i class="fas fa-external-link-alt text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 card-hover flex items-start gap-5">
+          <div class="amenity-icon flex-shrink-0 mt-0.5"><i class="fas fa-clock"></i></div>
+          <div>
+            <p class="text-cream font-semibold text-base mb-3" data-i18n="hours-title">Hours</p>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex justify-between gap-8">
+                <span class="text-cream/55" data-i18n="hours-weekday">Mon – Fri</span>
+                <span class="text-cream/85">7:00 – 22:00</span>
+              </div>
+              <div class="flex justify-between gap-8">
+                <span class="text-cream/55" data-i18n="hours-weekend">Sat – Sun</span>
+                <span class="text-cream/85">8:00 – 23:00</span>
+              </div>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-cream/8">
+                <span class="w-2 h-2 rounded-full bg-sage-light animate-pulse"></span>
+                <span class="text-sage-light text-xs font-medium" data-i18n="open-now">Open now</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5">
+          <div class="glass rounded-2xl p-5 card-hover">
+            <div class="amenity-icon mb-3"><i class="fas fa-phone"></i></div>
+            <p class="text-cream/50 text-xs mb-1" data-i18n="phone-title">Phone</p>
+            <a href="tel:+77273330000" class="text-cream text-sm font-medium hover:text-caramel transition-colors">+7 (727) 333-00-00</a>
+          </div>
+          <div class="glass rounded-2xl p-5 card-hover">
+            <div class="amenity-icon mb-3"><i class="fas fa-envelope"></i></div>
+            <p class="text-cream/50 text-xs mb-1" data-i18n="email-title">Whatsapp</p>
+            <a href="https://api.whatsapp.com/send/?phone=77779635050&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%0A%D0%9F%D0%B8%D1%88%D1%83+%D0%B8%D0%B7+%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F+2%D0%93%D0%98%D0%A1.%0A%0A&type=phone_number&app_absent=0" class="text-cream text-sm font-medium hover:text-caramel transition-colors break-all"><span class="__cf_email__" data-cfemail="2e474048416e5e5c47434b5a47434b4d4148484b4b004554">Написать нам</span></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Map embed -->
+      <div class="reveal reveal-delay-2">
+        <div id="map-frame" class="w-full h-80 lg:h-full min-h-80" style="border-radius:16px; overflow:hidden;">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=76.87418371438982%2C43.21118934796869%2C76.87669426202775%2C43.212729779954024&amp;layer=mapnik&amp;marker=43.211959568824845%2C76.87543898820877" 
+            width="100%" height="100%"
+            style="border:0; min-height:340px; display:block;"
+            loading="lazy"
+            allowfullscreen
+            title="Prime Time Coffee location map"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════════ -->
+<footer style="background:#100805; border-top:1px solid rgba(181,122,64,0.12)">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-10 mb-14">
+
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-caramel to-mocha flex items-center justify-center">
+            <i class="fas fa-mug-hot text-cream text-sm"></i>
+          </div>
+          <span class="font-display text-xl text-cream tracking-tight">Prime<span class="text-caramel">Time</span></span>
+        </div>
+        <p class="text-cream/45 text-sm leading-relaxed mb-5" data-i18n="footer-tagline">Каждый глоток — особый момент. Спешелти кофе, поданный с теплотой, мастерством и заботой.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-cream text-sm font-semibold mb-4 tracking-wide uppercase" data-i18n="footer-visit">Посетить</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#menu"       class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-menu">Меню</a></li>
+          <li><a href="#usecases"   class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-space">Пространство</a></li>
+          <li><a href="#atmosphere" class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-gallery">Галерея</a></li>
+          <li><a href="#amenities"  class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-amenities">Удобства</a></li>
+          <li><a href="#contact"    class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-find">Как нас найти</a></li>
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <h4 class="text-cream text-sm font-semibold mb-4 tracking-wide uppercase" data-i18n="footer-info">Информация</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#reviews"    class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-reviews">Отзывы</a></li>
+          <li><a href="#faq"        class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-faq">Вопросы и ответы</a></li>
+          <li><a href="#"           class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-events">События</a></li>
+          <li><a href="#"           class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-gift">Подарочные карты</a></li>
+          <li><a href="#"           class="text-cream/45 text-sm hover:text-cream transition-colors" data-i18n="footer-link-wholesale">Опт</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 border-t border-cream/8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-cream/30 text-xs">© 2026 Prime Time Coffee. Все права защищены.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-cream/30 text-xs hover:text-cream/60 transition-colors">Политика конфиденциальности</a>
+        <a href="#" class="text-cream/30 text-xs hover:text-cream/60 transition-colors">Условия использования</a>
+        <a href="#" class="text-cream/30 text-xs hover:text-cream/60 transition-colors">Доступность</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════════ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── Header scroll blur ─────────────────────────────────────────
+const header = document.getElementById('main-header');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 60) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+  lastScroll = y;
+}, { passive: true });
+
+// ── Mobile menu toggle ─────────────────────────────────────────
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const lines = menuToggle.querySelectorAll('.hamburger-line');
+let menuOpen = false;
+
+menuToggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  lines[0].style.transform = menuOpen ? 'rotate(45deg) translateY(8px)' : '';
+  lines[1].style.opacity    = menuOpen ? '0' : '1';
+  lines[2].style.transform = menuOpen ? 'rotate(-45deg) translateY(-8px)' : '';
+});
+
+function closeMobileMenu() {
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  lines[0].style.transform = '';
+  lines[1].style.opacity    = '1';
+  lines[2].style.transform = '';
+}
+
+// ── Scroll reveal ──────────────────────────────────────────────
+const revealElements = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ── Hero parallax ──────────────────────────────────────────────
+const heroPx = document.getElementById('hero-parallax');
+if (heroPx) {
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const limit = window.innerHeight;
+    if (scrolled < limit) {
+      heroPx.style.transform = `translateY(${scrolled * 0.18}px)`;
+    }
+  }, { passive: true });
+}
+
+// ── Gallery subtle parallax ────────────────────────────────────
+const galleryItems = document.querySelectorAll('[data-parallax]');
+if (window.innerWidth > 768) {
+  window.addEventListener('scroll', () => {
+    galleryItems.forEach(item => {
+      const rect = item.getBoundingClientRect();
+      const factor = parseFloat(item.dataset.parallax) || 0.04;
+      const offset = (window.innerHeight / 2 - rect.top - rect.height / 2) * factor;
+      const img = item.querySelector('.gal-img');
+      if (img) img.style.transform = `translateY(${offset}px)`;
+    });
+  }, { passive: true });
+}
+
+// ── Menu tabs ──────────────────────────────────────────────────
+const tabBtns   = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    tabPanels.forEach(panel => {
+      panel.classList.remove('active');
+      panel.style.display = 'none';
+    });
+
+    const activePanel = document.getElementById(`tab-${target}`);
+    if (activePanel) {
+      activePanel.style.display = 'grid';
+      // Trigger reflow for animation
+      void activePanel.offsetWidth;
+      activePanel.classList.add('active');
+    }
+  });
+});
+
+// ── Featured items scroll ──────────────────────────────────────
+const featScroll = document.getElementById('feat-scroll');
+const featPrev   = document.getElementById('feat-prev');
+const featNext   = document.getElementById('feat-next');
+const SCROLL_AMT = 290;
+
+if (featPrev && featNext && featScroll) {
+  featPrev.addEventListener('click', () => {
+    featScroll.scrollBy({ left: -SCROLL_AMT, behavior: 'smooth' });
+  });
+  featNext.addEventListener('click', () => {
+    featScroll.scrollBy({ left: SCROLL_AMT, behavior: 'smooth' });
+  });
+}
+
+// Touch drag scroll for featured
+let isDragging = false, startX = 0, scrollLeft = 0;
+if (featScroll) {
+  featScroll.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.pageX - featScroll.offsetLeft;
+    scrollLeft = featScroll.scrollLeft;
+    featScroll.style.cursor = 'grabbing';
+  });
+  featScroll.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - featScroll.offsetLeft;
+    featScroll.scrollLeft = scrollLeft - (x - startX) * 1.1;
+  });
+  ['mouseup','mouseleave'].forEach(evt => {
+    featScroll.addEventListener(evt, () => {
+      isDragging = false;
+      featScroll.style.cursor = '';
+    });
+  });
+}
+
+// ── Review filtering ───────────────────────────────────────────
+const filterBtns = document.querySelectorAll('.filter-btn');
+const reviewCards = document.querySelectorAll('.review-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    reviewCards.forEach(card => {
+      const stars = card.dataset.stars;
+      const tag   = card.dataset.tag;
+
+      let show = false;
+      if (filter === 'all')           show = true;
+      else if (filter === '5')        show = stars === '5';
+      else if (filter === '4')        show = stars === '4';
+      else                            show = tag === filter;
+
+      if (show) {
+        card.classList.remove('hidden-review');
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(12px)';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          });
+        });
+      } else {
+        card.style.transition = 'opacity 0.25s ease';
+        card.style.opacity = '0';
+        setTimeout(() => card.classList.add('hidden-review'), 260);
+      }
+    });
+  });
+});
+
+// ── FAQ accordion ──────────────────────────────────────────────
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+  const trigger = item.querySelector('.faq-trigger');
+  trigger.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    faqItems.forEach(i => i.classList.remove('open'));
+
+    // Toggle clicked
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ── Counter animation ──────────────────────────────────────────
+const counters = document.querySelectorAll('[data-target]');
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el     = entry.target;
+    const target = parseInt(el.dataset.target);
+    const dur    = 1800;
+    const step   = 16;
+    const steps  = dur / step;
+    const inc    = target / steps;
+    let cur      = 0;
+
+    const timer = setInterval(() => {
+      cur += inc;
+      if (cur >= target) { cur = target; clearInterval(timer); }
+      el.textContent = Math.floor(cur).toLocaleString() + '+';
+    }, step);
+
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(el => counterObserver.observe(el));
+
+// ── Newsletter form ────────────────────────────────────────────
+function handleNewsletterSubmit(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input[type="email"]');
+  const btn   = e.target.querySelector('button');
+  if (!input.value) return;
+
+  btn.innerHTML = '<i class="fas fa-check text-xs"></i>';
+  btn.style.background = 'linear-gradient(135deg,#6b7c5e,#4a5a3d)';
+  input.value = '';
+  input.placeholder = 'Thank you! ☕';
+
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-arrow-right text-xs"></i>';
+    btn.style.background = '';
+    input.placeholder = 'your@email.com';
+  }, 3000);
+}
+
+// ── Smooth active nav highlight on scroll ──────────────────────
+const sections  = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-link');
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === `#${id}`
+          ? '#f5efe6'
+          : '';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => sectionObserver.observe(s));
+
+// ── Language Switcher ────────────────────────────────────────────
+const translations = {
+  ru: {
+    // Nav
+    'nav-menu': 'Меню', 'nav-atmosphere': 'Атмосфера', 'nav-reviews': 'Отзывы',
+    'nav-faq': 'FAQ', 'nav-visit': 'Контакты', 'order-now': 'Заказать',
+    // Hero
+    'hero-open': 'Открыто ежедневно 7:00 – 22:00',
+    'hero-title1': 'Каждый глоток —', 'hero-title2': 'Особый момент',
+    'hero-subtitle': 'Авторский эспрессо, ремесленная выпечка и атмосфера для тех, кто ценит искусство замедляться.',
+    'hero-explore': 'Меню', 'hero-story': 'Наша история',
+    'hero-guests': '4.9 · 2 400+ довольных гостей', 'scroll-hint': 'Листать',
+    // Stats
+    'stat-guests': 'Гостей каждый день', 'stat-rating': 'Рейтинг Google',
+    'stat-years': 'Лет мастерства', 'stat-drinks': 'Фирменных напитков',
+    // Testimonials heading
+    'guests-say': 'Что говорят гости',
+    'guests-say-sub': 'Тысячи улучшенных утр. Вот несколько их историй.',
+    // Use-cases
+    'usecases-title': 'Каждый момент найдёт своё место',
+    'usecases-sub': 'Работайте, завтракайте, закрывайте сделки или просто дышите. Prime Time вписывается в любую часть вашего дня.',
+    'uc-work': 'Работа и фокус', 'uc-work-sub': 'Быстрый Wi-Fi · Розетки у каждого места',
+    'uc-breakfast': 'Утренний завтрак', 'uc-breakfast-sub': 'Ремесленная выпечка · Свежие яйца',
+    'uc-meetings': 'Деловые встречи', 'uc-meetings-sub': 'Угловые места · Тихие зоны',
+    'uc-takeaway': 'Кофе навынос', 'uc-takeaway-sub': 'Экспресс-линия · Эко-упаковка',
+    'uc-pets': 'Можно с питомцами', 'uc-pets-sub': 'Уличные места · Миска с водой',
+    // Menu
+    'menu-title': 'Наше меню', 'menu-sub': 'Зёрна с единственных ферм. Приготовлено с точностью. Подано с заботой.',
+    'tab-espresso': 'Эспрессо', 'tab-filter': 'Фильтр', 'tab-food': 'Еда', 'tab-cold': 'Холодные',
+    'menu-espresso1-name': 'Эспрессо Single Origin', 'menu-espresso1-desc': 'Эфиопия Иргачиф. Яркие цветочные ноты с черничным финишем. Двойной шот 25 мл.',
+    'menu-espresso2-name': 'Фирменный капучино', 'menu-espresso2-desc': 'Бразилия Серрадо бленд. Насыщенный, смелый, с бархатистой микропеной. Классика в лучшем виде.',
+    'menu-espresso3-name': 'Кортадо флэт-уайт', 'menu-espresso3-desc': 'Интенсивный эспрессо, смягчённый шёлковым молоком. Равные части смелости и мягкости.',
+    'menu-filter1-name': 'Пуровер V60', 'menu-filter1-desc': 'Чистое, прозрачное заваривание, раскрывающее всю сложность выбранного зерна.',
+    'menu-filter2-name': 'AeroPress Batch', 'menu-filter2-desc': 'Гладкий, насыщенный фильтр со сниженной кислотностью. Отлично для новичков.',
+    'menu-filter3-name': 'Chemex на двоих', 'menu-filter3-desc': 'Общий Chemex 600 мл на 2 персоны. Лёгкий и кристально чистый.',
+    'menu-food1-name': 'Тост с авокадо', 'menu-food1-desc': 'Закваска, авокадо, хлопья чили, яйцо-пашот, микрозелень.',
+    'menu-food2-name': 'Миндальный круассан', 'menu-food2-desc': 'Свежеиспечённый, с франжипаном, посыпан поджаренным миндалём. Выпекается ежедневно.',
+    'menu-food3-name': 'Гранола с йогуртом', 'menu-food3-desc': 'Домашняя гранола, греческий йогурт, сезонные ягоды, мёд.',
+    'menu-cold1-name': 'Медленный колд-брю', 'menu-cold1-desc': 'Холодное заваривание 24 часа. Натурально сладкий, бархатистый, без горечи.',
+    'menu-cold2-name': 'Айс латте на овсяном', 'menu-cold2-desc': 'Двойной эспрессо со льдом и сливочным овсяным молоком. Освежающий и насыщающий.',
+    'menu-cold3-name': 'Нитро колд-брю', 'menu-cold3-desc': 'Колд-брю на азоте из крана. Кремовый каскад, без сливок. Восторг.',
+    // Featured
+    'featured-title': 'Хиты дня', 'featured-sub': 'Подборка от наших бариста каждое утро.',
+    'feat-label1': 'Утренний спешиал', 'feat-name1': 'Эфиопия Натурал', 'feat-desc1': 'Яркие ягодные ноты, финиш дикого мёда. Ограниченное количество каждое утро.',
+    'feat-label2': 'Выбор бариста', 'feat-name2': 'Капучино Honey Process', 'feat-desc2': 'Сладкий, сложный капучино на нашем ротационном хани-процессе.',
+    'feat-label3': 'Выбор шефа', 'feat-name3': 'Датский с кардамоном', 'feat-desc3': 'Слоёная выпечка с кардамоновым кустардом и карамельной глазурью.',
+    'feat-label4': 'Сезонное', 'feat-name4': 'Розовый латте', 'feat-desc4': 'Эспрессо с домашним розовым сиропом и овсяным молоком. Весенний эксклюзив.',
+    'feat-label5': 'На кране', 'feat-name5': 'Нитро Каскара', 'feat-desc5': 'Холодный брю из чайной ягоды кофе с азотом. Лёгкий фруктовый вкус.',
+    'feat-add': 'Добавить',
+    // Atmosphere
+    'atm-title': 'Атмосфера', 'atm-sub': 'Там, где тепло встречает мастерство. Каждый уголок создан, чтобы вы чувствовали себя как дома.',
+    // Amenities
+    'amenities-title': 'Что мы предлагаем', 'amenities-sub': 'Всё необходимое для комфортного визита.',
+    'am-wifi': 'Быстрый Wi-Fi', 'am-wifi-sub': '300 Мбит/с',
+    'am-power': 'Розетки', 'am-power-sub': 'У каждого места',
+    'am-pet': 'Можно с питомцами', 'am-pet-sub': 'Уличная зона',
+    'am-access': 'Доступность', 'am-access-sub': 'Полный доступ',
+    'am-card': 'Бесконтактно', 'am-card-sub': 'Все карты',
+    'am-eco': 'Эко-упаковка', 'am-eco-sub': '100% компост',
+    // Reviews
+    'reviews-title': 'Отзывы гостей', 'reviews-count': 'На основе 2 400+ отзывов',
+    'filter-all': 'Все', 'filter-5': '5 звёзд', 'filter-4': '4 звезды',
+    'filter-coffee': 'Кофе', 'filter-food': 'Еда', 'filter-vibe': 'Атмосфера',
+    // FAQ
+    'faq-title': 'Часто задаваемые вопросы', 'faq-sub': 'Всё, что вы хотели узнать до визита.',
+    'faq1-q': 'Какие у вас часы работы?', 'faq1-a': 'Мы открыты с понедельника по пятницу с 7:00 до 22:00, в выходные — с 8:00 до 23:00. Закрыты в Рождество и Новый год.',
+    'faq2-q': 'Есть ли овсяное, миндальное или соевое молоко?', 'faq2-a': 'Да! Мы предлагаем овсяное (Oatly Barista), миндальное, соевое и кокосовое молоко. Все растительные варианты доступны без доплаты.',
+    'faq3-q': 'Можно ли забронировать столик для встречи или мероприятия?', 'faq3-a': 'Конечно. У нас есть угловая зона на 8 человек для деловых встреч и небольших мероприятий. Напишите нам или позвоните +7 (727) 333-00-00.',
+    'faq4-q': 'Продаёте ли вы кофейные зёрна навынос?', 'faq4-a': 'Да! Все наши зёрна Single Origin и бленды доступны в пакетах 250 г и 500 г. Также можем смолоть под ваш способ заваривания.',
+    'faq5-q': 'Можно ли приходить с собакой?', 'faq5-a': 'Мы любим собак! Наша уличная терраса полностью дружелюбна к питомцам, миска с водой всегда наготове. Воспитанные собаки на поводке приветствуются.',
+    'faq6-q': 'Есть ли безглютеновые или веганские блюда?', 'faq6-a': 'Да, в меню есть отдельный безглютеновый раздел и множество веганских позиций. Сообщите персоналу об аллергиях — мы постараемся вам помочь.',
+    // Contact
+    'contact-title': 'Найдите нас', 'contact-sub': 'В самом сердце города. Легко добраться, трудно уйти.',
+    // Footer
+    'footer-tagline': 'Каждый глоток — особый момент. Спешелти кофе, поданный с теплотой, мастерством и заботой.',
+    'footer-visit': 'Посетить', 'footer-info': 'Информация',
+    'footer-link-menu': 'Меню', 'footer-link-space': 'Пространство', 'footer-link-gallery': 'Галерея',
+    'footer-link-amenities': 'Удобства', 'footer-link-find': 'Как нас найти',
+    'footer-link-reviews': 'Отзывы', 'footer-link-faq': 'Вопросы и ответы',
+    'footer-link-events': 'События', 'footer-link-gift': 'Подарочные карты', 'footer-link-wholesale': 'Опт',
+    'footer-newsletter': 'Будьте в курсе', 'footer-newsletter-text': 'Сезонное меню, события и истории из-за барной стойки.',
+    'email-placeholder': 'ваш@email.kz',
+    // Contact labels
+    'location-title': 'Адрес', 'address-line1': 'г. Алматы, ул. Пятницкого 15/16',
+    'address-line2': 'ТД Таугуль', 'get-directions': 'Как добраться',
+    'hours-title': 'Часы работы', 'hours-weekday': 'Пн – Пт', 'hours-weekend': 'Сб – Вс',
+    'open-now': 'Открыто сейчас', 'phone-title': 'Телефон', 'email-title': 'Email',
+    'follow-us': 'Мы в соцсетях',
+  },
+
+  kk: {
+    // Nav
+    'nav-menu': 'Мәзір', 'nav-atmosphere': 'Атмосфера', 'nav-reviews': 'Пікірлер',
+    'nav-faq': 'Сұрақтар', 'nav-visit': 'Байланыс', 'order-now': 'Тапсырыс',
+    // Hero
+    'hero-open': 'Күн сайын 7:00 – 22:00',
+    'hero-title1': 'Әр жұтым —', 'hero-title2': 'Ерекше сәт',
+    'hero-subtitle': 'Авторлық эспрессо, қолдан жасалған пісіріктер және баяулау өнерін бағалайтындарға арналған атмосфера.',
+    'hero-explore': 'Мәзір', 'hero-story': 'Біздің тарих',
+    'hero-guests': '4.9 · 2 400+ қанағаттанған қонақ', 'scroll-hint': 'Айналдыру',
+    // Stats
+    'stat-guests': 'Күнде қонақ', 'stat-rating': 'Google бағасы',
+    'stat-years': 'Шеберлік жылдары', 'stat-drinks': 'Фирмалық сусын',
+    // Testimonials heading
+    'guests-say': 'Қонақтар не айтады',
+    'guests-say-sub': 'Мыңдаған жақсарған таңертең. Олардың бірнеше тарихы.',
+    // Use-cases
+    'usecases-title': 'Әр сәттің өз орны бар',
+    'usecases-sub': 'Жұмыс, таңғы ас, мәміле немесе демалу. Prime Time күніңіздің кез келген бөліміне сәйкес келеді.',
+    'uc-work': 'Жұмыс & Фокус', 'uc-work-sub': 'Жылдам Wi-Fi · Розеткалар',
+    'uc-breakfast': 'Таңғы ас', 'uc-breakfast-sub': 'Қол пісіріктер · Жаңа жұмыртқа',
+    'uc-meetings': 'Іскери кездесулер', 'uc-meetings-sub': 'Жеке бұрыш · Тыныш аймақ',
+    'uc-takeaway': 'Алып кету', 'uc-takeaway-sub': 'Экспресс жол · Эко қаптама',
+    'uc-pets': 'Үй жануарларына арналған', 'uc-pets-sub': 'Сыртқы орындар · Су кесе',
+    // Menu
+    'menu-title': 'Біздің мәзір', 'menu-sub': 'Жалғыз фермалардан. Дәлдікпен дайындалған. Қамқорлықпен берілген.',
+    'tab-espresso': 'Эспрессо', 'tab-filter': 'Филтр', 'tab-food': 'Тамақ', 'tab-cold': 'Суық',
+    'menu-espresso1-name': 'Single Origin Эспрессо', 'menu-espresso1-desc': 'Эфиопия Иргачеф. Жарқын гүл нотасы, көкжидек финиші. 25 мл қос шот.',
+    'menu-espresso2-name': 'Фирмалық Капучино', 'menu-espresso2-desc': 'Бразилия Серрадо бленд. Бай, батыл, жұмсақ микро көбікпен.',
+    'menu-espresso3-name': 'Кортадо Флэт-уайт', 'menu-espresso3-desc': 'Қарқынды эспрессо жібек бу сүтімен жұмсартылған.',
+    'menu-filter1-name': 'V60 Пуровер', 'menu-filter1-desc': 'Таза, мөлдір демдеу — таңдалған зерненің барлық күрделілігін ашады.',
+    'menu-filter2-name': 'AeroPress Batch', 'menu-filter2-desc': 'Тегіс, толыққанды фильтр, қышқылдығы төмен. Жаңадан бастаушыларға тамаша.',
+    'menu-filter3-name': 'Chemex екеуге', 'menu-filter3-desc': '2 адамға 600 мл ортақ Chemex. Жеңіл және таза.',
+    'menu-food1-name': 'Авокадо тосты', 'menu-food1-desc': 'Ашытқы нан, авокадо, чили үлпегі, пашот жұмыртқа, микрошөп.',
+    'menu-food2-name': 'Бадамды круассан', 'menu-food2-desc': 'Фрежипан толтырылған, қуырылған бадаммен безендірілген. Күнде пісіріледі.',
+    'menu-food3-name': 'Гранола & йогурт', 'menu-food3-desc': 'Үй гранола, грек йогурты, маусымдық жидек, бал.',
+    'menu-cold1-name': 'Баяу Колд-брю', 'menu-cold1-desc': '24 сағаттық суық демдеу. Табиғи тәтті, бархатты, ащылықсыз.',
+    'menu-cold2-name': 'Мұзды Сұлы Латте', 'menu-cold2-desc': 'Мұздың үстіне қос эспрессо және сұлы сүті. Сергітетін.',
+    'menu-cold3-name': 'Нитро Колд-брю', 'menu-cold3-desc': 'Азотты колд-брю кранынан. Кремді каскад, қаймақсыз.',
+    // Featured
+    'featured-title': 'Бүгінгі таңдаулылар', 'featured-sub': 'Баристалар таңертең жасаған таңдаулы тізім.',
+    'feat-label1': 'Таңертең арнайы', 'feat-name1': 'Эфиопия Натурал', 'feat-desc1': 'Жарқын жидек нотасы, жабайы бал финиші. Таңертең шектеулі мөлшерде.',
+    'feat-label2': 'Бариста таңдауы', 'feat-name2': 'Honey Process Капучино', 'feat-desc2': 'Тәтті, күрделі капучино ротациялық хани-процесте.',
+    'feat-label3': 'Аспаз таңдауы', 'feat-name3': 'Кардамонды Датч', 'feat-desc3': 'Қабатты пісіріктер үй кардамон кастарды мен карамель глазурьімен.',
+    'feat-label4': 'Маусымдық', 'feat-name4': 'Раушан Латте', 'feat-desc4': 'Эспрессо үй раушан сиропы мен сұлы сүтімен. Көктемгі эксклюзив.',
+    'feat-label5': 'Краннан', 'feat-name5': 'Нитро Каскара', 'feat-desc5': 'Кофе жидегі шайы, азот инфузиясы. Жеңіл жемісті дәм.',
+    'feat-add': 'Қосу',
+    // Atmosphere
+    'atm-title': 'Атмосфера', 'atm-sub': 'Жылулық пен шеберлік қосылатын жер. Әр бұрыш сізді үйдегідей сезіндіруге арналған.',
+    // Amenities
+    'amenities-title': 'Біз не ұсынамыз', 'amenities-sub': 'Сіздің барлық қажеттіліктеріңіз.',
+    'am-wifi': 'Жылдам Wi-Fi', 'am-wifi-sub': '300 Мбит/с',
+    'am-power': 'Розеткалар', 'am-power-sub': 'Әр орында',
+    'am-pet': 'Үй жануарларына', 'am-pet-sub': 'Сыртқы аймақ',
+    'am-access': 'Қолжетімділік', 'am-access-sub': 'Толық кіру',
+    'am-card': 'Контактісіз', 'am-card-sub': 'Барлық карта',
+    'am-eco': 'Эко қаптама', 'am-eco-sub': '100% компост',
+    // Reviews
+    'reviews-title': 'Қонақтар пікірлері', 'reviews-count': '2 400+ пікірге негізделген',
+    'filter-all': 'Барлығы', 'filter-5': '5 жұлдыз', 'filter-4': '4 жұлдыз',
+    'filter-coffee': 'Кофе', 'filter-food': 'Тамақ', 'filter-vibe': 'Атмосфера',
+    // FAQ
+    'faq-title': 'Жиі қойылатын сұрақтар', 'faq-sub': 'Баруыңыздан бұрын білгіңіз келген барлық нәрсе.',
+    'faq1-q': 'Жұмыс уақытыңыз қандай?', 'faq1-a': 'Дүйсенбіден жұмаға 7:00–22:00, демалыс күндері 8:00–23:00. Рождество мен Жаңа жылда жабық.',
+    'faq2-q': 'Сұлы, бадам немесе соя сүті бар ма?', 'faq2-a': 'Иә! Сұлы (Oatly Barista), бадам, соя және кокос сүті бар. Барлық өсімдік нұсқалары қосымша ақысыз.',
+    'faq3-q': 'Кездесу немесе іс-шараға үстел брондауға бола ма?', 'faq3-a': 'Әрине. 8 адамға дейінгі жеке бұрыш бар. Бізге хабарласыңыз немесе +7 (727) 333-00-00 нөміріне қоңырау шалыңыз.',
+    'faq4-q': 'Кофе дәнін үйге сатып ала аламын ба?', 'faq4-a': 'Иә! Барлық Single Origin және бленд дәндер 250 г және 500 г қаптамада сатылады. Демдеу тәсіліне қарай ұнтақтай аламыз.',
+    'faq5-q': 'Иттермен келуге бола ма?', 'faq5-a': 'Біз иттерді жақсы көреміз! Сыртқы тераса үй жануарларына толық ашық, су кесе әрқашан дайын.',
+    'faq6-q': 'Глютенсіз немесе веган тағамдар бар ма?', 'faq6-a': 'Иә, мәзірде арнайы глютенсіз бөлім және веган нұсқалар бар. Аллергия туралы қызметкерлерге хабарлаңыз.',
+    // Contact
+    'contact-title': 'Бізді табыңыз', 'contact-sub': 'Қаланың жүрегінде. Жетуге оңай, кетуге қиын.',
+    // Footer
+    'footer-tagline': 'Әр жұтым — ерекше сәт. Жылылық, шеберлік және қамқорлықпен берілген спешелти кофе.',
+    'footer-visit': 'Келу', 'footer-info': 'Ақпарат',
+    'footer-link-menu': 'Мәзір', 'footer-link-space': 'Кеңістік', 'footer-link-gallery': 'Галерея',
+    'footer-link-amenities': 'Жайлылықтар', 'footer-link-find': 'Қалай табуға болады',
+    'footer-link-reviews': 'Пікірлер', 'footer-link-faq': 'Сұрақ-жауап',
+    'footer-link-events': 'Іс-шаралар', 'footer-link-gift': 'Сыйлық карталар', 'footer-link-wholesale': 'Көтерме',
+    'footer-newsletter': 'Хабардар болыңыз', 'footer-newsletter-text': 'Маусымдық мәзір, іс-шаралар және бариста тарихтары.',
+    'email-placeholder': 'сіз@пошта.kz',
+    // Contact labels
+    'location-title': 'Мекенжай', 'address-line1': 'Алматы қ., Пятницкого к-сі 15/16',
+    'address-line2': 'СД Таугуль', 'get-directions': 'Қалай жетуге болады',
+    'hours-title': 'Жұмыс уақыты', 'hours-weekday': 'Дс – Жм', 'hours-weekend': 'Сб – Жс',
+    'open-now': 'Қазір ашық', 'phone-title': 'Телефон', 'email-title': 'Email',
+    'follow-us': 'Әлеуметтік желілер',
+  },
+
+  en: {
+    // Nav
+    'nav-menu': 'Menu', 'nav-atmosphere': 'Atmosphere', 'nav-reviews': 'Reviews',
+    'nav-faq': 'FAQ', 'nav-visit': 'Visit Us', 'order-now': 'Order Now',
+    // Hero
+    'hero-open': 'Open daily 7am – 10pm',
+    'hero-title1': 'Every Sip,', 'hero-title2': 'A Prime Moment.',
+    'hero-subtitle': 'Specialty espresso, artisan pastries, and a space designed for those who appreciate the art of slowing down.',
+    'hero-explore': 'Explore Menu', 'hero-story': 'Our Story',
+    'hero-guests': '4.9 · 2,400+ happy guests', 'scroll-hint': 'Scroll',
+    // Stats
+    'stat-guests': 'Happy Guests Daily', 'stat-rating': 'Google Rating',
+    'stat-years': 'Years of Craft', 'stat-drinks': 'Signature Drinks',
+    // Testimonials heading
+    'guests-say': 'What Guests Say',
+    'guests-say-sub': 'Thousands of mornings made better. Here are a few of their stories.',
+    // Use-cases
+    'usecases-title': 'Every Moment Has a Place',
+    'usecases-sub': 'Work alone, share breakfast, close a deal, or just breathe. Prime Time fits every part of your day.',
+    'uc-work': 'Work & Focus', 'uc-work-sub': 'High-speed Wi-Fi · Power outlets',
+    'uc-breakfast': 'Morning Feast', 'uc-breakfast-sub': 'Artisan pastries · Fresh eggs',
+    'uc-meetings': 'Business Meetings', 'uc-meetings-sub': 'Private corner seating · Quiet zones',
+    'uc-takeaway': 'Quick Takeaway', 'uc-takeaway-sub': 'Express lane · Eco packaging',
+    'uc-pets': 'Pet-Friendly', 'uc-pets-sub': 'Outdoor seating · Water bowls',
+    // Menu
+    'menu-title': 'Our Menu', 'menu-sub': 'Sourced from single-origin farms. Crafted with precision. Served with care.',
+    'tab-espresso': 'Espresso', 'tab-filter': 'Filter', 'tab-food': 'Food', 'tab-cold': 'Cold',
+    'menu-espresso1-name': 'Single Origin Espresso', 'menu-espresso1-desc': 'Ethiopia Yirgacheffe. Bright florals with blueberry finish. 25ml double shot.',
+    'menu-espresso2-name': 'Signature Cappuccino', 'menu-espresso2-desc': 'Brazil Cerrado blend. Rich, bold, with velvety micro-foam. A classic done right.',
+    'menu-espresso3-name': 'Cortado Flat White', 'menu-espresso3-desc': 'Intense espresso softened with silky steamed milk. Equal parts bold and smooth.',
+    'menu-filter1-name': 'V60 Pour Over', 'menu-filter1-desc': 'Clean, transparent brew revealing the full complexity of your selected origin.',
+    'menu-filter2-name': 'AeroPress Batch', 'menu-filter2-desc': 'Smooth, full-bodied filter with reduced acidity. Great for those new to filter.',
+    'menu-filter3-name': 'Chemex Shared', 'menu-filter3-desc': 'Shared 600ml Chemex for 2. Light-bodied and beautifully clear. Serves 2.',
+    'menu-food1-name': 'Smashed Avo Toast', 'menu-food1-desc': 'Sourdough, smashed avocado, chilli flakes, poached egg, micro herbs.',
+    'menu-food2-name': 'Almond Croissant', 'menu-food2-desc': 'Freshly baked, filled with frangipane, topped with toasted almonds. Baked daily.',
+    'menu-food3-name': 'Granola & Yoghurt', 'menu-food3-desc': 'House-made granola, Greek yoghurt, seasonal berries, raw honey drizzle.',
+    'menu-cold1-name': 'Slow Cold Brew', 'menu-cold1-desc': '24-hour cold steep. Naturally sweet, velvety, and zero bitterness. Pure joy.',
+    'menu-cold2-name': 'Iced Oat Latte', 'menu-cold2-desc': 'Double espresso over ice with creamy oat milk. Refreshing and satisfying.',
+    'menu-cold3-name': 'Nitro Cold Brew', 'menu-cold3-desc': 'Nitrogen-infused cold brew on tap. Creamy cascade, zero cream needed. Wow.',
+    // Featured
+    'featured-title': "Today's Highlights", 'featured-sub': 'Curated by our baristas each morning.',
+    'feat-label1': 'Morning Special', 'feat-name1': 'Ethiopia Natural', 'feat-desc1': 'Bright berry notes, wild honey finish. Limited stock each morning.',
+    'feat-label2': "Barista's Choice", 'feat-name2': 'Honey Process Cap', 'feat-desc2': 'Sweet, complex cappuccino using our rotating honey-processed selection.',
+    'feat-label3': "Chef's Pick", 'feat-name3': 'Cardamom Danish', 'feat-desc3': 'Flaky layered pastry with house cardamom custard and caramel glaze.',
+    'feat-label4': 'Seasonal', 'feat-name4': 'Rose Latte', 'feat-desc4': 'Espresso with house rose syrup and steamed oat milk. Spring exclusive.',
+    'feat-label5': 'On Tap', 'feat-name5': 'Nitro Cascara', 'feat-desc5': 'Coffee cherry tea cold brew, nitrogen infused. Lightly fruity, effervescent.',
+    'feat-add': 'Add',
+    // Atmosphere
+    'atm-title': 'The Atmosphere', 'atm-sub': 'Where warmth meets craft. Every corner is designed to make you feel at home.',
+    // Amenities
+    'amenities-title': 'What We Offer', 'amenities-sub': 'Everything you need to make your visit seamless and enjoyable.',
+    'am-wifi': 'Fast Wi-Fi', 'am-wifi-sub': '300 Mbps',
+    'am-power': 'Power Points', 'am-power-sub': 'Every seat',
+    'am-pet': 'Pet Friendly', 'am-pet-sub': 'Outdoor area',
+    'am-access': 'Accessible', 'am-access-sub': 'Full access',
+    'am-card': 'Contactless', 'am-card-sub': 'All cards',
+    'am-eco': 'Eco Packaging', 'am-eco-sub': '100% compost',
+    // Reviews
+    'reviews-title': 'Guest Reviews', 'reviews-count': 'Based on 2,400+ reviews',
+    'filter-all': 'All', 'filter-5': '5 Stars', 'filter-4': '4 Stars',
+    'filter-coffee': 'Coffee', 'filter-food': 'Food', 'filter-vibe': 'Vibe',
+    // FAQ
+    'faq-title': 'Frequently Asked', 'faq-sub': 'Everything you might want to know before your visit.',
+    'faq1-q': 'What are your opening hours?', 'faq1-a': 'We are open Monday to Friday from 7:00 AM to 10:00 PM, and on weekends from 8:00 AM to 11:00 PM. We\'re closed on Christmas Day and New Year\'s Day.',
+    'faq2-q': 'Do you offer oat, almond, or soy milk?', 'faq2-a': 'Yes! We offer oat milk (Oatly Barista), almond milk, soy milk, and coconut milk as alternatives to dairy. All plant-based options are available at no extra charge.',
+    'faq3-q': 'Can I book a table for a meeting or event?', 'faq3-a': 'Absolutely. We have a private corner area that seats up to 8 people. Contact us or call +7 (727) 333-00-00 to arrange.',
+    'faq4-q': 'Do you sell your coffee beans to take home?', 'faq4-a': 'Yes! All our single-origin and blended beans are available in 250g and 500g bags. We can also grind to your specification.',
+    'faq5-q': 'Is the café dog-friendly?', 'faq5-a': 'We love dogs! Our outdoor terrace is fully pet-friendly, and we keep a bowl of fresh water out at all times.',
+    'faq6-q': 'Do you have gluten-free or vegan food options?', 'faq6-a': 'We have a dedicated gluten-free section and several vegan options clearly labelled. Please inform our staff of any allergies.',
+    // Contact
+    'contact-title': 'Find Us', 'contact-sub': 'In the heart of the city. Easy to reach, hard to leave.',
+    // Footer
+    'footer-tagline': 'Every sip, a prime moment. Specialty coffee served with warmth, craft and care.',
+    'footer-visit': 'Visit', 'footer-info': 'Info',
+    'footer-link-menu': 'Menu', 'footer-link-space': 'Space', 'footer-link-gallery': 'Gallery',
+    'footer-link-amenities': 'Amenities', 'footer-link-find': 'Find Us',
+    'footer-link-reviews': 'Reviews', 'footer-link-faq': 'FAQ',
+    'footer-link-events': 'Events', 'footer-link-gift': 'Gift Cards', 'footer-link-wholesale': 'Wholesale',
+    'footer-newsletter': 'Stay in the Loop', 'footer-newsletter-text': 'Seasonal menus, events and behind-the-bar stories.',
+    'email-placeholder': 'your@email.com',
+    // Contact labels
+    'location-title': 'Location', 'address-line1': 'Almaty, Pyatnitskogo St 15/16',
+    'address-line2': 'TD Taugul', 'get-directions': 'Get Directions',
+    'hours-title': 'Hours', 'hours-weekday': 'Mon – Fri', 'hours-weekend': 'Sat – Sun',
+    'open-now': 'Open now', 'phone-title': 'Phone', 'email-title': 'Email',
+    'follow-us': 'Follow Us',
+  }
+};
+
+let currentLang = 'en';
+
+function updateLanguage(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  if (!t) return;
+
+  // Update all elements with data-i18n attribute (text content)
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      // Preserve icons inside buttons (e.g. arrow icon in hero-explore)
+      const icon = el.querySelector('i');
+      if (icon) {
+        el.childNodes.forEach(node => { if (node.nodeType === Node.TEXT_NODE) node.textContent = t[key] + ' '; });
+      } else {
+        el.textContent = t[key];
+      }
+    }
+  });
+
+  // Handle input placeholders separately
+  document.querySelectorAll('[data-i18n="email-placeholder"]').forEach(el => {
+    if (t['email-placeholder']) el.placeholder = t['email-placeholder'];
+  });
+
+  // Update mobile menu nav links (no data-i18n, mirror desktop)
+  const mobileLinks = document.querySelectorAll('#mobile-menu nav a');
+  const keys = ['nav-menu', 'nav-atmosphere', 'nav-reviews', 'nav-faq', 'nav-visit'];
+  mobileLinks.forEach((el, i) => {
+    if (keys[i] && t[keys[i]] && !el.classList.contains('btn-primary')) {
+      el.textContent = t[keys[i]];
+    }
+    if (el.classList.contains('btn-primary') && t['order-now']) {
+      el.textContent = t['order-now'];
+    }
+  });
+
+  // Update active lang button
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active-lang', btn.dataset.lang === lang);
+  });
+
+  // Update html lang attribute
+  document.documentElement.lang = lang;
+
+  // Update newsletter thank-you placeholder reset value
+  const newsInput = document.querySelector('input[type="email"]');
+  if (newsInput && newsInput.placeholder !== (lang === 'ru' ? 'Спасибо! ☕' : lang === 'kk' ? 'Рахмет! ☕' : 'Thank you! ☕')) {
+    newsInput.setAttribute('data-default-placeholder', t['email-placeholder'] || '');
+  }
+}
+
+// Update newsletter submit to use localised thank-you
+function handleNewsletterSubmit(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input[type="email"]');
+  const btn   = e.target.querySelector('button');
+  if (!input.value) return;
+  const thanks = currentLang === 'ru' ? 'Спасибо! ☕' : currentLang === 'kk' ? 'Рахмет! ☕' : 'Thank you! ☕';
+  const defaultPh = translations[currentLang]?.['email-placeholder'] || 'your@email.com';
+  btn.innerHTML = '<i class="fas fa-check text-xs"></i>';
+  btn.style.background = 'linear-gradient(135deg,#6b7c5e,#4a5a3d)';
+  input.value = '';
+  input.placeholder = thanks;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-arrow-right text-xs"></i>';
+    btn.style.background = '';
+    input.placeholder = defaultPh;
+  }, 3000);
+}
+
+// ── Lang button click handlers ────────────────────────────────
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => updateLanguage(btn.dataset.lang));
+});
+
+// ── Mobile language switcher injection ────────────────────────
+(function injectMobileLangSwitcher() {
+  const mobileNav = document.querySelector('#mobile-menu nav');
+  if (!mobileNav) return;
+  const divider = document.createElement('div');
+  divider.style.cssText = 'height:1px;background:rgba(181,122,64,0.15);margin:4px 0';
+  const langRow = document.createElement('div');
+  langRow.style.cssText = 'display:flex;gap:8px;padding:8px 0';
+  ['ru','kk','en'].forEach(code => {
+    const b = document.createElement('button');
+    b.textContent = code.toUpperCase();
+    b.dataset.lang = code;
+    b.className = 'lang-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200';
+    if (code === currentLang) b.classList.add('active-lang');
+    b.addEventListener('click', () => { updateLanguage(code); closeMobileMenu(); });
+    langRow.appendChild(b);
+  });
+  mobileNav.appendChild(divider);
+  mobileNav.appendChild(langRow);
+})();
+</script>
+</body>
+</html>
